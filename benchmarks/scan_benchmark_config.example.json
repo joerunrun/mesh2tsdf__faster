@@ -1,0 +1,16 @@
+{
+    "input_path": "../examples/data/plane.obj",
+    "sizes": [32, 64, 128],
+    "truncation_factor": 4.0,
+    "mesh_scale": 0.8,
+    "backend": "auto",
+    "gt_backend": "auto",
+    "include_mesh2sdf": true,
+    "tuning": {
+        "direction_budget_small": 1,
+        "direction_budget_medium": 3,
+        "direction_budget_large": 5,
+        "edge_interp_count": 0,
+        "vertex_pair_interp_count": 0
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "input_path": "../examples/data/plane.obj",
+    "size": 128,
+    "clamp_distance": 0.03125,
+    "backend": "auto",
+    "fix": false,
+    "signed_distance": true,
+    "mesh_scale": 0.8,
+    "output_dir": "./output",
+    "output_mesh": false,
+    "tuning": {
+        "direction_budget_small": 1,
+        "direction_budget_medium": 3,
+        "direction_budget_large": 5,
+        "edge_interp_count": 0,
+        "vertex_pair_interp_count": 0
+    }
+}

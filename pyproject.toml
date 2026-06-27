@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=42", "wheel", "pybind11>=2.8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mesh2tsdf"
+version = "0.1.0"
+description = "Fast TSDF/SDF computation from triangle meshes (10-50x faster than mesh2sdf)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+full = ["trimesh", "scikit-image", "matplotlib"]
+cuda = ["torch"]
+dev = ["pytest", "trimesh"]
+
+[project.urls]
+Homepage = "https://github.com/USER/mesh2tsdf"
