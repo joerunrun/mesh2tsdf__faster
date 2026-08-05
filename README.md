@@ -77,6 +77,21 @@ distance, adds a 1.5-voxel shell thickness, and then extracts the zero level set
 as a watertight mesh. A compiled C++ or CUDA backend is strongly recommended at
 512 resolution. The TSDF array alone occupies approximately 512 MiB.
 
+### Measured C++ backend timings
+
+Measured on the bundled `examples/data/plane.obj` with `backend="cpp"`, one
+unsigned-distance computation, and a truncation distance of 4 voxels. The
+timing excludes mesh loading, marching cubes, visualization, and file I/O.
+
+| Resolution | Truncation `t` | UDF time | Result |
+|---:|---:|---:|---|
+| 64 | 0.125000 | 0.016 s | completed |
+| 128 | 0.062500 | 0.045 s | completed |
+| 256 | 0.031250 | 0.543 s | completed |
+| 512 | 0.015625 | 3.339 s | completed |
+| 1024 | 0.007812 | 38.903 s | completed |
+| 2048 | 0.003906 | — | process exited with code 1 after reporting a 32.0 GiB output array; no Python exception was printed |
+
 For a quick pure-Python test at lower resolution:
 
 ```bash
@@ -92,9 +107,9 @@ python examples/visualize_sdf.py examples/data/plane.tsdf.512.npy
 This writes three slice images next to the `.npy` file:
 
 ```text
-examples/data/sdf_slice_xy.png
-examples/data/sdf_slice_xz.png
-examples/data/sdf_slice_yz.png
+examples/data/sdf_slice_xy_512.png
+examples/data/sdf_slice_xz_512.png
+examples/data/sdf_slice_yz_512.png
 ```
 
 To choose another output directory:
@@ -176,19 +191,6 @@ Low-level UDF/SDF computation with full tuning parameter control.
 ### `mesh2tsdf.mesh_sign_mask(vertices, faces, size=128, backend="auto")`
 
 Compute only the sign mask (+1 outside, -1 inside).
-
-## Performance
-
-Typical speedups measured on a single mesh (plane.obj, ~5K triangles):
-
-| Resolution | mesh2sdf | mesh2tsdf (C++) | mesh2tsdf (CUDA) |
-|-----------|----------|-----------------|------------------|
-| 64^3 | 0.15s | 0.01s | 0.003s |
-| 128^3 | 0.95s | 0.05s | 0.008s |
-| 256^3 | 7.2s | 0.35s | 0.03s |
-| 512^3 | 58s | 2.8s | 0.15s |
-
-*Times are approximate and vary by hardware and mesh complexity.*
 
 ## Tuning Parameters
 

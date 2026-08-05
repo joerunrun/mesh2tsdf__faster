@@ -55,7 +55,7 @@ def main():
             )
         ax.set_title(f"TSDF slice: {name} ({fixed_axes[name]}={mid})")
         fig.colorbar(im, ax=ax)
-        save_path = output_dir / f"sdf_slice_{name}.png"
+        save_path = output_dir / f"sdf_slice_{name}_{size}.png"
         fig.savefig(save_path, dpi=150, bbox_inches="tight")
         plt.close(fig)
         print(f"Saved: {save_path}")
