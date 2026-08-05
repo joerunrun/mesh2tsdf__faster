@@ -80,17 +80,19 @@ as a watertight mesh. A compiled C++ or CUDA backend is strongly recommended at
 ### Measured C++ backend timings
 
 Measured on the bundled `examples/data/plane.obj` with `backend="cpp"`, one
-unsigned-distance computation, and a truncation distance of 4 voxels. The
-timing excludes mesh loading, marching cubes, visualization, and file I/O.
+unsigned-distance computation and one signed-distance computation per
+resolution, and a truncation distance of 4 voxels. The timing excludes mesh
+loading, marching cubes, visualization, and file I/O. Because `plane.obj` is
+non-watertight, the signed runs are timing measurements only.
 
-| Resolution | Truncation `t` | UDF time | Result |
-|---:|---:|---:|---|
-| 64 | 0.125000 | 0.016 s | completed |
-| 128 | 0.062500 | 0.045 s | completed |
-| 256 | 0.031250 | 0.543 s | completed |
-| 512 | 0.015625 | 3.339 s | completed |
-| 1024 | 0.007812 | 38.903 s | completed |
-| 2048 | 0.003906 | — | process exited with code 1 after reporting a 32.0 GiB output array; no Python exception was printed |
+| Resolution | Truncation `t` | UDF time | TSDF time | Result |
+|---:|---:|---:|---:|---|
+| 64 | 0.125000 | 0.016 s | 0.039 s | completed |
+| 128 | 0.062500 | 0.045 s | 0.156 s | completed |
+| 256 | 0.031250 | 0.543 s | 1.598 s | completed |
+| 512 | 0.015625 | 3.339 s | 13.051 s | completed |
+| 1024 | 0.007812 | 38.903 s | 107.559 s | completed |
+| 2048 | 0.003906 | N/A | N/A | both runs exited with code 1 after reporting a 32.0 GiB output array; no Python exception was printed |
 
 For a quick pure-Python test at lower resolution:
 
